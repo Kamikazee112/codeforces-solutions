@@ -32,29 +32,17 @@ int dyk[]={2,2 ,1, 1,-2,-2,-1,-1};
 void solve(){
     int n;
     cin>>n;
-    vecin(v,n);
-    // here we need 2 variables to count how many one and two gram candies
-    int ones(0),twos(0);
-    
-    for(int i=0;i<n;i++){
-        // we add 1 to ones when this candy is 1 gram
-        ones+=(v[i]==1);
-
-        // we add 1 to twos when this candy is 2 gram
-        twos+=(v[i]==2);
+    int tows(0),threes(0);
+    while(n%2==0){
+        tows++;
+        n/=2;
     }
-
-    // here we count the total grams to check if they can be divided
-    int total=(ones+2*twos);
-
-    // (total&1) checks if the total is odd
-    if(total&1){cout<<"NO"<<endl;return;}
-    // (twos&1) checks if the twos are odd
-    // !ones checks if there is no one gram candy
-    // when the 2 option above are true then we can't divide them
-    if(twos&1 and !ones){cout<<"NO"<<endl;return;}
-
-    cout<<"YES"<<endl;
+    while(n%3==0){
+        threes++;
+        n/=3;
+    }
+    if(n>1 or tows>threes){cout<<-1<<endl;return;}
+    cout<<(2*threes-tows)<<endl;
 }
  
 int main(){
