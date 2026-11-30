@@ -1,9 +1,3 @@
-// Problem: B. Fair Division
-// Link: https://codeforces.com/contest/1472/problem/B
-// Rating: 800
-// Idea: count the numbers
-// Complexity: O(n)
-
 #include<bits/stdc++.h>
 using namespace std;
  
@@ -23,26 +17,20 @@ typedef pair<ll,ll>         lPair;
 int dxk[]={1,-1,2,-2, 1,-1,2 ,-2};
 int dyk[]={2,2 ,1, 1,-2,-2,-1,-1};
 
-// the basic idea here in this question is that to divide the weights into
-// 2 kids evenly then the total should be even
-// and we need to check if there is odd number of 2 grams and no 1 gram candies
-// because then we can divide them into 2 kids, (someone will end up with 2 more grams)
-
-
 void solve(){
     int n;
     cin>>n;
-    int tows(0),threes(0);
-    while(n%2==0){
-        tows++;
-        n/=2;
+    vecin(v,n);
+    int ones(0),twos(0);
+    for(int i=0;i<n;i++){
+        ones+=(v[i]==1);
+        twos+=(v[i]==2);
     }
-    while(n%3==0){
-        threes++;
-        n/=3;
-    }
-    if(n>1 or tows>threes){cout<<-1<<endl;return;}
-    cout<<(2*threes-tows)<<endl;
+    int total=(ones+2*twos);
+    if(total&1){cout<<"NO"<<endl;return;}
+    if(twos&1 and !ones){cout<<"NO"<<endl;return;}
+
+    cout<<"YES"<<endl;
 }
  
 int main(){

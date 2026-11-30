@@ -1,20 +1,3 @@
-# B. Fair Division
-
-* **Platform:** Codeforces
-* **Problem Link:** [B. Fair Division](https://codeforces.com/contest/1472/problem/B)
-* **Rating:** 800
-* **Core Idea:** Count the numbers
-* **Time Complexity:** $O(n)$
-
-## Approach & Explanation
-
-The basic idea in this question is that to divide the weights into 2 kids evenly, the total weight must be even. 
-
-Additionally, we need to check if there is an odd number of 2-gram candies and no 1-gram candies—if that is the case, we cannot divide them evenly between the 2 kids (someone will end up with 2 more grams).
-
-## Solution (C++)
-
-```cpp
 #include<bits/stdc++.h>
 using namespace std;
  
@@ -51,16 +34,16 @@ void solve(){
 }
  
 int main(){
-    ios_base::sync_with_stdio(0);
-    cin.tie(0);cout.tie(0);
-    
-    #ifndef ONLINE_JUDGE
-    freopen("input.txt","r",stdin);
-    freopen("output.txt","w",stdout);
-    #endif
-    
-    int t(1);
-    cin>>t;
-    while(t--) solve();
+ ios_base::sync_with_stdio(0);
+ cin.tie(0);cout.tie(0);
+ 
+ #ifndef ONLINE_JUDGE
+ freopen("input.txt","r",stdin);
+ freopen("output.txt","w",stdout);
+ #endif
+ 
+ int t(1);
+ cin>>t;
+ while(t--) solve();
+ 
 }
-```
