@@ -19,9 +19,9 @@ When $n$ is a power of $6$ (i.e., $6^x = n$), where $x$ is the number of operati
 $$6 \times 6 \times 6 \times 6 = (2 \times 2 \times 2 \times 2) \times (3 \times 3 \times 3 \times 3)$$
 
 So, we can count the number of prime factors equal to $2$ and $3$:
-1. If there are any other prime divisors ($n > 1$ after dividing out all $2$s and $3$s), we print `-1` because it can never become a power of $6$.
-2. If the number of $2$s is greater than the number of $3$s, we also print `-1` because we can only multiply by $2$, never divide by $2$ independently.
-3. If the number of $3$s is greater than or equal to the number of $2$s, we can apply the "multiply by $2$" operation $x$ times, where $x = \text{count}(3) - \text{count}(2)$, to balance the factors.
+1. If there are any other prime divisors ($n > 1$ after dividing out all $2$ and $3$), we print `-1` because it can never become a power of $6$.
+2. If the number of $2$ is greater than the number of $3$, we also print `-1` because we can only multiply by $2$, never divide by $2$ independently.
+3. If the number of $3$ is greater than or equal to the number of $2$, we can apply the "multiply by $2$" operation $x$ times, where $x = \text{count}(3) - \text{count}(2)$, to balance the factors.
 
 The total number of operations is $\text{count}(3) + (\text{count}(3) - \text{count}(2))$, which simplifies to:
 $$2 \times \text{count}(3) - \text{count}(2)$$
